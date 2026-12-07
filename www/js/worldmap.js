@@ -28,7 +28,7 @@ async function createWorldMap() {
     if (container.empty()) return;
 
     const width = 1100;
-    const height = 590;
+    const height = 560;
 
     const noDataColor = "#D9D9D9";
     const selectedColor = "#075E4F";
@@ -136,7 +136,7 @@ async function createWorldMap() {
 
         const projection = d3.geoEqualEarth()
             .fitExtent(
-                [[15, 15], [width - 15, height - 15]],
+                [[35, 28], [width - 35, height - 42]],
                 countries
             );
 
@@ -249,7 +249,7 @@ async function createWorldMap() {
             .attr("x", width / 2)
             .attr("y", height - 8)
             .attr("text-anchor", "middle")
-            .attr("font-size", 12)
+            .attr("font-size", 16)
             .attr("fill", "#697a75")
             .text("Click on a green country to view its information.");
 

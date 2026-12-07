@@ -20,7 +20,7 @@
         }
 
         figure.reveal.visible {
-            transform: translateY(0) scale(1);
+            transform: none;
         }
 
         /* key takeaways: slide in from left */
@@ -241,8 +241,8 @@
             border-top: 1px solid #dddddd;
             margin-top: 70px;
             padding-top: 25px;
-            font-size: 13px;
-            color: #666666;
+            font-size: 15px;
+            color: #555555;
         }
 
         /* grid */
@@ -504,13 +504,13 @@
         #markets,
         #infrastructure,
         #global-pattern {
-            max-width: 1400px;
+            max-width: 1500px;
         }
 
         .scrolly {
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-            gap: 55px;
+            grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+            column-gap: clamp(28px, 3vw, 55px);
             align-items: start;
             margin-top: 35px;
         }
@@ -521,6 +521,8 @@
             height: 84vh;
             height: 84svh;
             min-width: 0;
+            overflow: hidden;
+            isolation: isolate;
             grid-column: 1;
             grid-row: 1;
             display: flex;
@@ -537,15 +539,15 @@
             align-items: center;
             opacity: 0;
             visibility: hidden;
-            transform: translateY(20px) scale(0.98);
-            transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+            transform: none;
+            transition: opacity 0.18s ease;
             pointer-events: none;
         }
 
         .scrolly-visual.active {
             opacity: 1;
             visibility: visible;
-            transform: translateY(0) scale(1);
+            transform: none;
             pointer-events: auto;
         }
 
@@ -576,8 +578,8 @@
 
         .scrolly-visual figcaption {
             margin-top: 15px;
-            font-size: 13px;
-            color: #666666;
+            font-size: 15px;
+            color: #555555;
         }
 
         .scrolly-visual .chart-grid {
@@ -595,7 +597,7 @@
 
         .scrolly-visual > .source {
             margin-top: 12px;
-            font-size: 12px;
+            font-size: 14px;
             align-self: flex-start;
         }
 
@@ -609,13 +611,13 @@
 
         .scrolly-step {
             min-height: 85vh;
-            min-height: 85svh;
+            min-height: 54svh;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            padding: 45px 0;
-            opacity: 0.35;
-            transition: opacity 0.4s ease;
+            padding: 32px 0;
+            opacity: 1;
+            transition: none;
         }
 
         .scrolly-step.active {
@@ -666,13 +668,26 @@
             }
 
             .scrolly-graphic {
-                position: sticky;
-                top: 0;
-                height: 54vh;
-                height: 54svh;
-                background: #ffffff;
-                z-index: 1;
-                border-bottom: 1px solid #eeeeee;
+                position: relative;
+                top: auto;
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+                display: none;
+            }
+
+            .scrolly-visual {
+                position: relative;
+                inset: auto;
+                visibility: visible;
+                opacity: 1;
+                transform: none;
+                pointer-events: auto;
+                margin: 20px 0 35px;
+            }
+
+            .scrolly-visual:not(.active) {
+                display: none;
             }
 
             .scrolly-visual {
@@ -706,7 +721,7 @@
                 margin-bottom: 15svh;
                 background: rgba(255, 255, 255, 0.96);
                 border: 1px solid #eeeeee;
-                opacity: 0.6;
+                opacity: 1;
             }
 
             .scrolly-step .section-intro,
@@ -916,10 +931,11 @@
         /* interactive world map */
 
         #world-map-section {
-            width: 100vw;
+            width: 100%;
             max-width: none;
-            margin-left: calc(50% - 50vw);
-            padding: 60px max(24px, calc((100vw - 1250px) / 2));
+            margin-left: auto;
+            margin-right: auto;
+            padding: 60px max(24px, calc((100% - 1250px) / 2));
             box-sizing: border-box;
         }
 
@@ -956,7 +972,8 @@
             display: block;
             width: 100%;
             height: auto;
-            overflow: visible;
+            overflow: hidden;
+            margin: 0 auto;
         }
 
         .map-country {
@@ -1179,3 +1196,108 @@
             max-height: 70vh;
             overflow-y: auto;
         }
+
+/* Legibility/accessibility refinements for peer critique */
+.scrolly-graphic svg { max-width: 100%; flex-shrink: 1; }
+.scrolly-text { overflow-wrap: anywhere; }
+.scrolly-visual figcaption, .scrolly-visual > .source { line-height: 1.5; }
+.scatter-controls select, .scatter-controls label { font-size: 14px !important; }
+@media (max-width: 850px) {
+  .scrolly-step { min-height: 0; margin-bottom: 0; padding: 15px 0; border: 0; }
+  .scrolly-text { display: block; }
+}
+
+
+/* ==========================================================
+   Linear editorial layout (text -> chart -> analysis).
+   No sticky panels, scroll-triggered swaps, or forced snap.
+   ========================================================== */
+html { scroll-snap-type: none !important; }
+.container > section {
+    max-width: 1040px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 88px;
+}
+#growth, #markets, #infrastructure, #world-map-section {
+    max-width: 1040px;
+}
+#growth > figure, #markets > figure, #infrastructure > figure,
+#growth > .chart-grid {
+    min-height: 0 !important;
+    display: block;
+    margin: 34px auto 24px;
+    scroll-snap-align: none;
+}
+#growth > figure img, #markets > figure img, #infrastructure > figure img {
+    display: block;
+    width: 100%;
+    max-width: 940px;
+    max-height: none;
+    height: auto;
+    margin: 0 auto;
+}
+#growth figure svg, #markets figure svg, #infrastructure figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 940px;
+    max-height: none;
+    margin: 0 auto;
+    overflow: visible;
+}
+#growth .chart-grid figure {
+    margin: 0 auto;
+}
+#growth .chart-grid figure svg { max-height: none; }
+#growth figure figcaption, #markets figure figcaption,
+#infrastructure figure figcaption {
+    max-width: 940px;
+    margin: 14px auto 0;
+    font-size: 16px;
+    line-height: 1.6;
+}
+#growth > .source, #markets > .source, #infrastructure > .source {
+    max-width: 940px;
+    margin: 0 auto 30px;
+    font-size: 14px;
+}
+#growth .section-intro, #markets .section-intro,
+#infrastructure .section-intro, #world-map-section .section-intro,
+#growth .narrative, #markets .narrative, #infrastructure .narrative {
+    max-width: 790px;
+    font-size: 19px;
+    line-height: 1.8;
+    margin: 24px auto;
+}
+#growth .takeaway, #markets .takeaway, #infrastructure .takeaway {
+    max-width: 790px;
+    margin: 32px auto;
+    font-size: 21px;
+}
+#growth .chart-grid { width: 100%; }
+#markets figure .markets-svg, #markets figure .topcountries-svg,
+#infrastructure figure .charging-svg {
+    width: 100%;
+    max-width: 940px;
+    height: auto;
+    overflow: visible;
+}
+#infrastructure .scatter-controls select,
+#infrastructure .scatter-controls label { font-size: 15px; }
+#growth svg .tick text, #markets svg .tick text,
+#infrastructure svg .tick text { font-size: 13px; }
+#world-map-section .world-map-container { max-width: 100%; }
+@media (max-width: 700px) {
+    .container > section { margin-bottom: 58px; }
+    #growth .section-intro, #markets .section-intro,
+    #infrastructure .section-intro, #world-map-section .section-intro,
+    #growth .narrative, #markets .narrative, #infrastructure .narrative {
+        font-size: 17px;
+        line-height: 1.65;
+    }
+    #growth .takeaway, #markets .takeaway, #infrastructure .takeaway { font-size: 19px; }
+    #growth figure figcaption, #markets figure figcaption,
+    #infrastructure figure figcaption { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }

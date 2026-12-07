@@ -1,3 +1,7 @@
+// Keep the editorial reading order on narrow screens, where a sticky plot
+// can cover the text. Desktop uses a two-column linked chart narrative.
+const useScrollytelling = window.matchMedia('(min-width: 851px)').matches;
+if (useScrollytelling) {
 const scrollySections = [
             "#growth",
             "#markets",
@@ -66,12 +70,21 @@ const scrollySections = [
                     return;
                 }
 
-                const step = document.createElement("div");
-                step.className = "scrolly-step";
-                step.dataset.visual = currentVisual;
-                step.appendChild(node);
-                text.appendChild(step);
-                steps.push(step);
+                // Group consecutive paragraphs that share one chart into a
+                // single narrative block; switch only when the chart changes.
+                const lastStep = steps[steps.length - 1];
+                const canAppend = lastStep &&
+                    Number(lastStep.dataset.visual) === currentVisual;
+                if (canAppend) {
+                    lastStep.appendChild(node);
+                } else {
+                    const step = document.createElement("div");
+                    step.className = "scrolly-step";
+                    step.dataset.visual = currentVisual;
+                    step.appendChild(node);
+                    text.appendChild(step);
+                    steps.push(step);
+                }
             });
 
             section.appendChild(scrolly);
@@ -151,3 +164,8 @@ const scrollySections = [
         window.addEventListener("scroll", scheduleScrollytelling, { passive: true });
         window.addEventListener("resize", scheduleScrollytelling);
         updateScrollytelling();
+
+}
+// Keep layouts consistent if viewport crosses mobile/desktop threshold.
+const scrollyMedia = window.matchMedia('(min-width: 851px)');
+scrollyMedia.addEventListener('change', () => window.location.reload());

@@ -299,10 +299,10 @@ function createScatterChart() {
             .call(yAxis);
 
         xAxisGroup.selectAll("text")
-            .attr("font-size", 12);
+            .attr("font-size", 15);
 
         yAxisGroup.selectAll("text")
-            .attr("font-size", 12);
+            .attr("font-size", 15);
 
         /* grid */
 
@@ -399,10 +399,35 @@ function createScatterChart() {
             "China"
         ];
 
-        const labelData = data.filter(d =>
+        const candidateLabels = data.filter(d =>
             importantCountries.includes(d.country) ||
             d.country === selectedCountry
+        ).sort((a, b) =>
+            (a.country === selectedCountry ? -1 : 0) -
+            (b.country === selectedCountry ? -1 : 0)
         );
+
+        // Avoid overlapping labels instead of trying to label every point.
+        // All country names remain available from the dropdown and tooltips.
+        const occupied = [];
+        const labelData = candidateLabels.filter(d => {
+            const px = x(d.stock);
+            const py = y(d.chargers) - 10;
+            const textWidth = d.country.length * 7.8;
+            const onLeft = px > width - margin.right - 105;
+            const left = onLeft ? px - 10 - textWidth : px + 10;
+            const right = left + textWidth;
+            const top = py - 16;
+            const bottom = py + 3;
+            if (left < margin.left || right > width - 6 || top < 10) return false;
+            const intersects = occupied.some(r =>
+                left < r.right + 8 && right + 8 > r.left &&
+                top < r.bottom + 7 && bottom + 7 > r.top
+            );
+            if (intersects) return false;
+            occupied.push({left, right, top, bottom});
+            return true;
+        });
 
         const labels = labelsGroup.selectAll("text")
             .data(labelData, d => d.country)
@@ -419,7 +444,7 @@ function createScatterChart() {
                     ? "end"
                     : "start"
             )
-            .attr("font-size", 12)
+            .attr("font-size", 15)
             .attr("fill", "#3f554e")
             .attr("opacity", d =>
                 selectedCountry === "all" ||
