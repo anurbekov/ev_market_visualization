@@ -1,6 +1,8 @@
 
 # Global EV Market and Charging Infrastructure
 
+## Azatbek Nurbekov
+
 An interactive data visualization project exploring global electric vehicle adoption, charging infrastructure, and government policies.
 
 **[View the Interactive Project](https://anurbekov.github.io/ev_market_visualization/)**
